@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poland – Interactive Presentation</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Fraunces for friendly editorial typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Theme & Pure Flat Pastel Palette (NO GRADIENTS) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Fraunces"', 'serif'],
+          },
+          colors: {
+            canvas: '#FFFDF4',       /* White with a gentle warm yellow tint */
+            card: '#FFFFFF',
+            ink: '#1E293B',
+            muted: '#475569',
+            pastel: {
+              pink: '#FFD6E0',
+              pinkDark: '#F48FB1',
+              mint: '#D1FAE5',
+              mintDark: '#6EE7B7',
+              blue: '#DBEAFE',
+              blueDark: '#93C5FD',
+              peach: '#FFEDD5',
+              peachDark: '#FDBA74',
+              lavender: '#EDE9FE',
+              lavenderDark: '#C4B5FD',
+              yellow: '#FEF3C7',
+              yellowDark: '#FCD34D',
+              coral: '#FFE4E6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       BASE & SLIDE SYSTEM STYLES (FLAT COLORS ONLY - ZERO GRADIENTS)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #FFFDF4; /* Warm ivory-yellow background */
+      color: #1E293B;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Slide visibility and smooth entrance animation */
+    .slide {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background-color: #FFFDF4;
+      padding: 5rem 1.5rem 6rem 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .slide {
+        padding: 5.5rem 3.5rem 6rem 3.5rem;
+      }
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: slideFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Decorative background shapes container (always behind content) */
+    .bg-shapes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Clean flat card style with subtle crisp borders (no gradients, soft flat shadow) */
+    .flat-card {
+      background-color: #FFFFFF;
+      border: 2px solid #F1EFE6;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 0 #F3EFE0;
+    }
+
+    .flat-pill {
+      border-radius: 9999px;
+      border: 2px solid rgba(30, 41, 59, 0.08);
+    }
+
+    /* Photo frame styling */
+    .photo-frame {
+      border-radius: 1.25rem;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 8px 0 #EFECE0;
+      overflow: hidden;
+      background-color: #FEF3C7;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Custom thin scrollbar for smaller screens */
+    .slide::-webkit-scrollbar {
+      width: 6px;
+    }
+    .slide::-webkit-scrollbar-track {
+      background: #FFFDF4;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: #E2DEC9;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-pastel-pink selection:text-ink">
+
+  <!-- ==========================================================================
+       PERSISTENT BACKGROUND DECORATIVE SHAPES (FLAT PASTEL GEOMETRY & BLOBS)
+       Zero gradients: pure flat pastel circles, arches, dots, pills, and waves.
+       ========================================================================== -->
+  <div class="bg-shapes" aria-hidden="true">
+    <!-- Top-left large soft peach circle -->
+    <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-pastel-peach opacity-80"></div>
+    <!-- Top-left overlapping mint ring -->
+    <div class="absolute top-12 left-44 w-24 h-24 rounded-full border-[14px] border-pastel-mint opacity-90"></div>
+
+    <!-- Top-right pastel pink organic blob -->
+    <svg class="absolute -top-16 -right-16 w-96 h-96 text-pastel-pink opacity-85" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.6,81.4,29.2,73.1,42.2C64.8,55.2,53.8,66.6,40.5,74.3C27.2,82,11.6,86,-3.4,91.9C-18.4,97.8,-36.8,105.6,-51.4,99.1C-66,92.6,-76.8,71.8,-83.4,51.8C-90,31.8,-92.4,12.6,-89.3,-5.3C-86.2,-23.2,-77.6,-39.8,-65.4,-52.1C-53.2,-64.4,-37.4,-72.4,-22.1,-78.7C-6.8,-85,8,-89.6,22.8,-86.8C37.6,-84,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
+    </svg>
+
+    <!-- Bottom-left baby blue arch & yellow pill -->
+    <div class="absolute -bottom-20 left-10 w-72 h-56 rounded-t-full bg-pastel-blue opacity-80"></div>
+    <div class="absolute bottom-24 left-64 w-32 h-12 rounded-full bg-pastel-yellow rotate-[-18deg]"></div>
+
+    <!-- Bottom-right soft lavender rounded square & mint circle -->
+    <div class="absolute -bottom-16 -right-12 w-80 h-80 rounded-[3.5rem] rotate-12 bg-pastel-lavender opacity-85"></div>
+    <div class="absolute bottom-36 right-64 w-20 h-20 rounded-full bg-pastel-mint opacity-90"></div>
+
+    <!-- Mid-screen decorative dot grid (left) -->
+    <svg class="hidden lg:block absolute top-1/2 left-6 -translate-y-1/2 w-24 h-44 text-pastel-peachDark opacity-60" viewBox="0 0 80 140" fill="currentColor">
+      <circle cx="10" cy="10" r="4"/><circle cx="30" cy="10" r="4"/><circle cx="50" cy="10" r="4"/><circle cx="70" cy="10" r="4"/>
+      <circle cx="10" cy="34" r="4"/><circle cx="30" cy="34" r="4"/><circle cx="50" cy="34" r="4"/><circle cx="70" cy="34" r="4"/>
+      <circle cx="10" cy="58" r="4"/><circle cx="30" cy="58" r="4"/><circle cx="50" cy="58" r="4"/><circle cx="70" cy="58" r="4"/>
+      <circle cx="10" cy="82" r="4"/><circle cx="30" cy="82" r="4"/><circle cx="50" cy="82" r="4"/><circle cx="70" cy="82" r="4"/>
+      <circle cx="10" cy="106" r="4"/><circle cx="30" cy="106" r="4"/><circle cx="50" cy="106" r="4"/><circle cx="70" cy="106" r="4"/>
+      <circle cx="10" cy="130" r="4"/><circle cx="30" cy="130" r="4"/><circle cx="50" cy="130" r="4"/><circle cx="70" cy="130" r="4"/>
+    </svg>
+
+    <!-- Mid-right pastel triangle -->
+    <svg class="hidden lg:block absolute top-1/3 right-10 w-24 h-24 text-pastel-yellowDark opacity-55 rotate-12" viewBox="0 0 100 100" fill="currentColor">
+      <polygon points="50,10 90,85 10,85" />
+    </svg>
+  </div>
+
+  <!-- ==========================================================================
+       TOP HEADER BAR (BRANDING, SLIDE TITLE INDICATOR & REORDER DRAWER TRIGGER)
+       ========================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-30 px-4 md:px-8 py-3 flex items-center justify-between pointer-events-none">
+    <!-- Left Badge: Polish Flag Pastel Emblem + Presentation Name -->
+    <div class="pointer-events-auto flex items-center gap-3 bg-white border-2 border-[#EFECE0] px-4 py-2 rounded-full shadow-sm">
+      <!-- Mini flat pastel flag icon -->
+      <span class="w-6 h-6 rounded-full overflow-hidden border border-slate-200 flex flex-col shrink-0">
+        <span class="h-1/2 w-full bg-white"></span>
+        <span class="h-1/2 w-full bg-[#F43F5E]"></span>
+      </span>
+      <span class="font-bold text-sm tracking-tight text-ink">Discover Poland</span>
+      <span id="headerSlideTag" class="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-pastel-yellow text-ink">
+        Slide 1
+      </span>
+    </div>
+
+    <!-- Right Controls: Slide Organizer / Reorder Button -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button
+        id="openOrganizerBtn"
+        type="button"
+        class="flex items-center gap-2 bg-pastel-lavender hover:bg-pastel-lavenderDark text-ink font-semibold text-sm px-4 py-2 rounded-full border-2 border-[#DDD6FE] transition-colors cursor-pointer"
+        title="View all slides, jump to any slide, or reorder slides"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+        </svg>
+        <span>Slides & Reorder</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       SLIDES CONTAINER
+       HOW TO ADD OR MOVE SLIDES IN CODE:
+       Every slide is a <section class="slide" data-title="Your Slide Title">.
+       Simply copy-paste a <section class="slide"> block to add a new slide, or
+       cut-and-paste any <section> up or down. JavaScript automatically updates
+       slide numbers, progress dots, and navigation!
+       ========================================================================== -->
+  <main id="slidesContainer">
+
+    <!-- ========================================================================
+         SLIDE 0: COVER / INTRO SLIDE
+         ======================================================================== -->
+    <section class="slide active" data-title="Welcome: Poland">
+      <div class="slide-content">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Welcome Text -->
+          <div class="lg:col-span-7 space-y-5">
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink leading-tight">
+              Poland
+            </h1>
+
+            <p class="text-lg sm:text-xl text-muted leading-relaxed max-w-2xl">
+              Explore Poland’s fascinating history, diverse landscapes, world-famous icons, delicious cuisine, sporting passion, and centuries-old traditions.
+            </p>
+
+            <!-- Quick Topic Pills -->
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <span class="px-4 py-2 rounded-full bg-pastel-blue text-sm font-semibold">Geography & Nature</span>
+              <span class="px-4 py-2 rounded-full bg-pastel-mint text-sm font-semibold">Rich History</span>
+              <span class="px-4 py-2 rounded-full bg-pastel-peach text-sm font-semibold">Famous Icons</span>
+              <span class="px-4 py-2 rounded-full bg-pastel-lavender text-sm font-semibold">Food, Sports & Traditions</span>
+            </div>
+
+            <div class="pt-4">
+              <button
+                type="button"
+                onclick="nextSlide()"
+                class="inline-flex items-center gap-3 bg-ink text-white hover:bg-slate-800 font-semibold px-7 py-3.5 rounded-full transition-transform active:scale-95 cursor-pointer"
+              >
+                <span>Start Presentation</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Hero Image with Decorative Pastel Backing -->
+          <div class="lg:col-span-5 relative">
+            <div class="absolute -inset-3 bg-pastel-mint rounded-[2rem] rotate-3" aria-hidden="true"></div>
+            <div class="photo-frame relative aspect-[4/3]">
+              <img
+                src="warsaw.png"
+                alt="Historic Old Town Square in Warsaw, Poland"
+                onerror="this.src='https://placehold.co/800x600/FFD6E0/1E293B?text=Warsaw+Old+Town,+Poland'"
+              />
+            </div>
+            <div class="relative mt-3 inline-block bg-white border-2 border-[#EFECE0] px-4 py-1.5 rounded-full text-xs font-semibold text-muted">
+              Warsaw • Capital of Poland
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SLIDE 1: POLAND – BASIC INFORMATION
+         ======================================================================== -->
+    <section class="slide" data-title="Poland: Basic Information">
+      <div class="slide-content">
+        <!-- Slide Heading -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-blue text-xs font-bold uppercase tracking-wider mb-2">
+              Country Overview
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">
+              Poland: Basic Information
+            </h2>
+          </div>
+          <!-- Quick Key Stats Badges -->
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-2xl bg-pastel-yellow font-bold text-sm">Capital: Warsaw</span>
+            <span class="px-3.5 py-1.5 rounded-2xl bg-pastel-mint font-bold text-sm">Currency: PLN (Złoty)</span>
+            <span class="px-3.5 py-1.5 rounded-2xl bg-pastel-pink font-bold text-sm">Pop: ~38 Million</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left Column: Structured Fact Cards -->
+          <div class="lg:col-span-7 flat-card p-6 sm:p-7 flex flex-col justify-between space-y-3 text-sm sm:text-base leading-relaxed">
+            <p class="flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F43F5E] mt-2 shrink-0"></span>
+              <span><strong>Poland</strong> is a country located in <strong>Central Europe</strong>, with a long history and rich traditions.</span>
+            </p>
+            <p class="flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#3B82F6] mt-2 shrink-0"></span>
+              <span>Its capital and largest city is <strong>Warsaw</strong>, which was almost completely destroyed during World War II and later rebuilt.</span>
+            </p>
+            <p class="flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] mt-2 shrink-0"></span>
+              <span>The official language is <strong>Polish</strong>, which is spoken by most of the population. The currency is the <strong>Polish złoty (PLN)</strong>, because Poland does not use the euro.</span>
+            </p>
+            <p class="flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B] mt-2 shrink-0"></span>
+              <span>Poland has a population of approximately <strong>38 million people</strong> and is a member of the <strong>European Union, NATO and the United Nations</strong>.</span>
+            </p>
+            <p class="flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#8B5CF6] mt-2 shrink-0"></span>
+              <span>Poland borders seven countries: <strong>Germany, Czechia, Slovakia, Ukraine, Belarus, Lithuania and Russia</strong>, and has access to the <strong>Baltic Sea</strong> in the north.</span>
+            </p>
+            <p class="flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#EC4899] mt-2 shrink-0"></span>
+              <span>Poland is known for its beautiful landscapes, including mountains, lakes, forests and national parks. The highest mountain in Poland is <strong>Rysy</strong>, located in the <strong>Tatra Mountains</strong>.</span>
+            </p>
+          </div>
+
+          <!-- Right Column: Photo + Highlight Box -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+            <div class="photo-frame h-64 sm:h-72 lg:h-80">
+              <img
+                src="image2.png"
+                alt="Warsaw skyline and Palace of Culture and Science"
+                onerror="this.src='https://placehold.co/800x600/DBEAFE/1E293B?text=Warsaw+Cityscape,+Poland'"
+              />
+            </div>
+
+            <div class="p-5 rounded-3xl bg-pastel-peach border-2 border-[#FED7AA]">
+              <h3 class="font-bold text-ink text-base mb-1">7 Neighboring Countries</h3>
+              <p class="text-sm text-ink/90">
+                Germany • Czechia • Slovakia • Ukraine • Belarus • Lithuania • Russia + Baltic Sea Coastline
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SLIDE 2: HISTORY OF POLAND
+         ======================================================================== -->
+    <section class="slide" data-title="History of Poland">
+      <div class="slide-content">
+        <div class="mb-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-peach text-xs font-bold uppercase tracking-wider mb-2">
+            Over 1,000 Years of Heritage
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">
+            History of Poland
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <!-- Left Photo -->
+          <div class="lg:col-span-5 order-2 lg:order-1">
+            <div class="relative">
+              <div class="absolute -inset-2.5 bg-pastel-yellow rounded-[1.75rem] -rotate-2" aria-hidden="true"></div>
+              <div class="photo-frame relative aspect-[4/3]">
+                <img
+                  src="wawel.png"
+                  alt="Wawel Royal Castle in Kraków, historic seat of Polish kings"
+                  onerror="this.src='https://placehold.co/800x600/FFEDD5/1E293B?text=Wawel+Castle,+Krakow'"
+                />
+              </div>
+            </div>
+            <p class="mt-3 text-xs font-semibold text-muted text-center">
+              Wawel Royal Castle in Kraków — Historic Symbol of Polish Statehood
+            </p>
+          </div>
+
+          <!-- Right Narrative + Timeline Milestones -->
+          <div class="lg:col-span-7 order-1 lg:order-2 space-y-5">
+            <div class="flat-card p-6 sm:p-8">
+              <p class="text-base sm:text-lg text-ink leading-relaxed">
+                Poland was founded in <strong>966</strong>, when Duke <strong>Mieszko I</strong> accepted Christianity. Over the centuries, Poland became an important European country with a rich history. One of the most famous events was the <strong>Battle of Grunwald in 1410</strong>, when Polish and Lithuanian forces defeated the Teutonic Knights. However, in <strong>1795</strong>, Poland lost its independence and disappeared from the map of Europe for <strong>123 years</strong>. In <strong>1918</strong>, the country regained independence. During <strong>World War II</strong>, Poland suffered greatly and many cities, including Warsaw, were destroyed. Today, Poland is an independent country and a member of the <strong>European Union and NATO</strong>.
+              </p>
+            </div>
+
+            <!-- Visual Timeline Badges -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-4 rounded-2xl bg-pastel-pink">
+                <div class="font-display font-bold text-xl text-ink">966</div>
+                <div class="text-xs font-semibold text-ink/80 mt-0.5">Baptism of Poland (Mieszko I)</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-pastel-yellow">
+                <div class="font-display font-bold text-xl text-ink">1410</div>
+                <div class="text-xs font-semibold text-ink/80 mt-0.5">Victory at Battle of Grunwald</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-pastel-lavender">
+                <div class="font-display font-bold text-xl text-ink">1795–1918</div>
+                <div class="text-xs font-semibold text-ink/80 mt-0.5">123 Years of Partitions</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-pastel-mint">
+                <div class="font-display font-bold text-xl text-ink">1918 & Today</div>
+                <div class="text-xs font-semibold text-ink/80 mt-0.5">Reborn & EU / NATO Member</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SLIDE 3: GEOGRAPHY AND NATURE OF POLAND
+         ======================================================================== -->
+    <section class="slide" data-title="Geography and Nature of Poland">
+      <div class="slide-content">
+        <div class="mb-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-mint text-xs font-bold uppercase tracking-wider mb-2">
+            Mountains, Lakes & Ancient Forests
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">
+            Geography and Nature of Poland
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <!-- Left Text & Highlights -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flat-card p-6 sm:p-8">
+              <p class="text-base sm:text-lg text-ink leading-relaxed">
+                Poland is located in <strong>Central Europe</strong> and borders seven countries. In the north, it has access to the <strong>Baltic Sea</strong>, while in the south there are beautiful mountains, including the <strong>Tatras</strong>. The highest mountain in Poland is <strong>Rysy</strong>, and the longest river is the <strong>Vistula</strong>. Poland is also famous for its forests, lakes and national parks. One of the most popular natural regions is the <strong>Masurian Lake District</strong>, which attracts many tourists. Another special place is <strong>Białowieża Forest</strong>, known for its <strong>European bison</strong>. Thanks to its diverse landscapes, Poland is a great place for hiking, cycling and relaxing in nature.
+              </p>
+            </div>
+
+            <!-- 3 Feature Chips -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-2xl bg-pastel-blue">
+                <div class="font-bold text-sm text-ink">Rysy & Tatra Mountains</div>
+                <p class="text-xs text-ink/80 mt-1">Highest peak in Poland (2,499 m) in the scenic southern alpine range.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-pastel-mint">
+                <div class="font-bold text-sm text-ink">Masurian Lake District</div>
+                <p class="text-xs text-ink/80 mt-1">Land of over 2,000 connected lakes, ideal for sailing and kayaking.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-pastel-yellow">
+                <div class="font-bold text-sm text-ink">Białowieża Forest</div>
+                <p class="text-xs text-ink/80 mt-1">UNESCO primeval forest home to the iconic wild European bison.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Nature Photo -->
+          <div class="lg:col-span-5">
+            <div class="relative">
+              <div class="absolute -inset-2.5 bg-pastel-mint rounded-[1.75rem] rotate-2" aria-hidden="true"></div>
+              <div class="photo-frame relative aspect-[4/3]">
+                <img
+                  src="tatra.png"
+                  alt="Morskie Oko lake in the Tatra Mountains, Poland"
+                  onerror="this.src='https://placehold.co/800x600/D1FAE5/1E293B?text=Tatra+Mountains,+Poland'"
+                />
+              </div>
+            </div>
+            <p class="mt-3 text-xs font-semibold text-muted text-center">
+              Tatra Mountains & Alpine Lakes in Southern Poland
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SLIDE 4: FAMOUS POLISH PEOPLE (PART 1) — 2 PHOTOS
+         ======================================================================== -->
+    <section class="slide" data-title="Famous Polish People (Part 1)">
+      <div class="slide-content">
+        <div class="mb-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-lavender text-xs font-bold uppercase tracking-wider mb-2">
+            Science & Classical Music Icons
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">
+            Famous Polish People (Part 1)
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+          <!-- Card 1: Marie Curie -->
+          <div class="flat-card p-6 flex flex-col sm:flex-row md:flex-col lg:flex-row gap-5 items-center">
+            <div class="photo-frame w-44 h-52 sm:w-44 sm:h-52 shrink-0 bg-pastel-pink">
+              <img
+                src="curie.png"
+                alt="Marie Curie Skłodowska"
+                onerror="this.src='https://placehold.co/400x500/FFD6E0/1E293B?text=Marie+Curie'"
+              />
+            </div>
+            <div class="space-y-2.5">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-pastel-pink text-xs font-bold">2x Nobel Laureate</span>
+              <h3 class="font-display text-2xl font-bold text-ink">Marie Curie</h3>
+              <p class="text-sm sm:text-base text-muted leading-relaxed">
+                A Polish-born scientist who studied radioactivity. She was the first woman to win a Nobel Prize and the first person to win Nobel Prizes in two different scientific fields.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Fryderyk Chopin -->
+          <div class="flat-card p-6 flex flex-col sm:flex-row md:flex-col lg:flex-row gap-5 items-center">
+            <div class="photo-frame w-44 h-52 sm:w-44 sm:h-52 shrink-0 bg-pastel-blue">
+              <img
+                src="chopin.png"
+                alt="Fryderyk Chopin"
+                onerror="this.src='https://placehold.co/400x500/DBEAFE/1E293B?text=Fryderyk+Chopin'"
+              />
+            </div>
+            <div class="space-y-2.5">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-pastel-blue text-xs font-bold">Romantic Composer</span>
+              <h3 class="font-display text-2xl font-bold text-ink">Fryderyk Chopin</h3>
+              <p class="text-sm sm:text-base text-muted leading-relaxed">
+                One of the most famous Polish composers and pianists. His music is still performed and admired around the world.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SLIDE 5: FAMOUS POLISH PEOPLE (PART 2) — 3 PHOTOS
+         ======================================================================== -->
+    <section class="slide" data-title="Famous Polish People (Part 2)">
+      <div class="slide-content">
+        <div class="mb-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-pink text-xs font-bold uppercase tracking-wider mb-2">
+            Sports, Literature & World History
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">
+            Famous Polish People (Part 2)
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Person 1: Robert Lewandowski -->
+          <div class="flat-card p-5 flex flex-col">
+            <div class="photo-frame h-48 mb-4 bg-pastel-mint">
+              <img
+                src="lewandowski.png"
+                alt="Robert Lewandowski"
+                onerror="this.src='https://placehold.co/500x400/D1FAE5/1E293B?text=Robert+Lewandowski'"
+              />
+            </div>
+            <span class="self-start px-3 py-0.5 rounded-full bg-pastel-mint text-xs font-bold mb-2">Football Striker</span>
+            <h3 class="font-display text-xl font-bold text-ink mb-2">Robert Lewandowski</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              A world-famous Polish football player who has played for clubs such as Bayern Munich and Barcelona. He is also the captain of the Polish national team.
+            </p>
+          </div>
+
+          <!-- Person 2: Wisława Szymborska -->
+          <div class="flat-card p-5 flex flex-col">
+            <div class="photo-frame h-48 mb-4 bg-pastel-lavender">
+              <img
+                src="wislawa.png"
+                alt="Wisława Szymborska"
+                onerror="this.src='https://placehold.co/500x400/EDE9FE/1E293B?text=Wislawa+Szymborska'"
+              />
+            </div>
+            <span class="self-start px-3 py-0.5 rounded-full bg-pastel-lavender text-xs font-bold mb-2">Nobel Poet 1996</span>
+            <h3 class="font-display text-xl font-bold text-ink mb-2">Wisława Szymborska</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              A famous Polish poet who won the Nobel Prize in Literature in 1996. Her poems have been translated into many languages.
+            </p>
+          </div>
+
+          <!-- Person 3: Jan Paweł II -->
+          <div class="flat-card p-5 flex flex-col">
+            <div class="photo-frame h-48 mb-4 bg-pastel-yellow">
+              <img
+                src="pablo.png"
+                alt="Jan Paweł II (John Paul II)"
+                onerror="this.src='https://placehold.co/500x400/FEF3C7/1E293B?text=Jan+Pawel+II'"
+              />
+            </div>
+            <span class="self-start px-3 py-0.5 rounded-full bg-pastel-yellow text-xs font-bold mb-2">Pope 1978–2005</span>
+            <h3 class="font-display text-xl font-bold text-ink mb-2">Jan Paweł II (John Paul II)</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              A Polish pope who became one of the most influential religious figures in the world. He was pope from 1978 to 2005.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SLIDE 6: WHY VISIT POLAND?
+         ======================================================================== -->
+    <section class="slide" data-title="Why Visit Poland?">
+      <div class="slide-content">
+        <div class="mb-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-yellow text-xs font-bold uppercase tracking-wider mb-2">
+            Travel & Tourism Highlights
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">
+            Why Visit Poland?
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left 6 Reasons Grid -->
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-2xl bg-white border-2 border-[#EFECE0]">
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-pastel-mint text-xs font-bold mb-1">1. Beautiful landscapes</div>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Poland has a lot of beautiful natural places, including mountains, forests, lakes and sandy beaches. The Tatra Mountains are especially popular with tourists.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border-2 border-[#EFECE0]">
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-pastel-peach text-xs font-bold mb-1">2. Historic cities and castles</div>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Poland has many interesting cities, such as Kraków, Warsaw and Gdańsk. They are famous for their historic buildings, beautiful architecture and old castles.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border-2 border-[#EFECE0]">
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-pastel-pink text-xs font-bold mb-1">3. Delicious traditional food</div>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Polish cuisine is very popular and includes dishes such as pierogi, bigos, żurek and kotlet schabowy. Each region also has its own traditional meals.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border-2 border-[#EFECE0]">
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-pastel-lavender text-xs font-bold mb-1">4. Rich culture and history</div>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Poland has a long and interesting history, many traditions, museums, monuments and cultural festivals.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border-2 border-[#EFECE0]">
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-pastel-blue text-xs font-bold mb-1">5. Interesting tourist attractions</div>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Visitors can explore famous places such as Wawel Castle, the Wieliczka Salt Mine and the historic centre of Kraków.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border-2 border-[#EFECE0]">
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-pastel-yellow text-xs font-bold mb-1">6. Affordable travel</div>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Compared to many Western European countries, Poland is relatively affordable for tourists, especially when it comes to food, accommodation and sightseeing.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Travel Photo -->
+          <div class="lg:col-span-4">
+            <div class="photo-frame aspect-[3/4] max-h-[420px] mx-auto">
+              <img
+                src="gdansk.png"
+                alt="Colorful historic waterfront in Gdańsk, Poland"
+                onerror="this.src='https://placehold.co/600x800/FFEDD5/1E293B?text=Historic+Gdansk,+Poland'"
+              />
+            </div>
+            <p class="mt-2.5 text-xs font-semibold text-muted text-center">
+              Historic Motława Waterfront in Gdańsk
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SLIDE 8 (NEW SLIDE 1): FAMOUS POLISH FOOD & CUISINE — MULTIPLE PHOTOS
+         ======================================================================== -->
+    <section class="slide" data-title="Famous Polish Food & Cuisine">
+      <div class="slide-content">
+        <div class="mb-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-peach text-xs font-bold uppercase tracking-wider mb-2">
+            Hearty Flavors & Culinary Heritage
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">
+            Famous Polish Food & Cuisine
+          </h2>
+        </div>
+
+        <p class="text-sm sm:text-base text-muted max-w-4xl mb-6 leading-relaxed">
+          Polish cuisine is warm, comforting, and deeply rooted in local seasonal ingredients. Meals often begin with a rich soup, followed by hearty dumplings or meat dishes, and end with traditional pastries.
+        </p>
+
+        <!-- 3 Featured Dish Cards with Photos -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-5">
+          <!-- Dish 1: Pierogi -->
+          <div class="flat-card p-5 flex flex-col">
+            <div class="photo-frame h-44 mb-3.5 bg-pastel-yellow">
+              <img
+                src="pierogi.png"
+                alt="Traditional Polish Pierogi dumplings"
+                onerror="this.src='https://placehold.co/600x400/FEF3C7/1E293B?text=Polish+Pierogi'"
+              />
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink mb-1">Pierogi</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              Crescent-shaped dumplings boiled or pan-fried, stuffed with potato and cottage cheese (<em>pierogi ruskie</em>), sauerkraut and mushrooms, meat, or sweet seasonal berries.
+            </p>
+          </div>
+
+          <!-- Dish 2: Żurek & Bigos -->
+          <div class="flat-card p-5 flex flex-col">
+            <div class="photo-frame h-44 mb-3.5 bg-pastel-peach">
+              <img
+                src="zurek.png"
+                alt="Traditional Polish soup served in bread bowl"
+                onerror="this.src='https://placehold.co/600x400/FFEDD5/1E293B?text=Zurek+%26+Bigos'"
+              />
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink mb-1">Żurek</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              <strong>Żurek</strong> is a tangy sour rye soup with white sausage and boiled egg, often served in a hollowed bread loaf.
+            </p>
+          </div>
+
+          <!-- Dish 3: Pączki & Oscypek -->
+          <div class="flat-card p-5 flex flex-col">
+            <div class="photo-frame h-44 mb-3.5 bg-pastel-pink">
+              <img
+                src="schabowy.png"
+                alt="Schabowy"
+                onerror="this.src='https://placehold.co/600x400/FFD6E0/1E293B?text=Polish+Paczki'"
+              />
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink mb-1">Schabowy</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              A Polish pork schnitzel (schabowy) is a tender pork cutlet coated in breadcrumbs and fried until golden and crispy. It is traditionally served with potatoes and a side of fresh cucumber salad or sauerkraut.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SLIDE 9 (NEW SLIDE 2): POPULAR SPORTS & OUTDOOR ACTIVITIES IN POLAND
+         ======================================================================== -->
+    <section class="slide" data-title="Sport in Poland">
+      <div class="slide-content">
+        <div class="mb-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-mint text-xs font-bold uppercase tracking-wider mb-2">
+            Arenas, Tracks & Mountain Trails
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">
+            Sport in Poland
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <!-- Left Detailed Cards -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flat-card p-5 sm:p-6">
+              <p class="text-sm sm:text-base text-ink leading-relaxed mb-4">
+                Poland has a rich sporting tradition, with a wide range of popular sports that reflect the country’s passion, talent and competitive spirit.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="p-3.5 rounded-2xl bg-pastel-pink">
+                  <h3 class="font-bold text-sm text-ink mb-1">Football</h3>
+                  <p class="text-xs text-ink/85 leading-relaxed">
+                    Polish football is known for its passionate fans, strong national pride, and players, especially Robert Lewandowski, one of the world's best strikers.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-pastel-yellow">
+                  <h3 class="font-bold text-sm text-ink mb-1">Motorcycle Speedway (Żużel)</h3>
+                  <p class="text-xs text-ink/85 leading-relaxed">
+                    Poland hosts the world’s strongest speedway league (PGE Ekstraliga), drawing packed stadiums and passionate regional rivalries.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-pastel-blue">
+                  <h3 class="font-bold text-sm text-ink mb-1">Volleyball</h3>
+                  <p class="text-xs text-ink/85 leading-relaxed">
+                    Polish volleyball is famous for its talented players, passionate fans, and international success, with Tomasz Fornal being one of the team's most exciting and recognizable players.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-pastel-mint">
+                  <h3 class="font-bold text-sm text-ink mb-1">Tennis</h3>
+                  <p class="text-xs text-ink/85 leading-relaxed">
+                    Polish tennis is known for its talented players and international achievements, especially Iga Świątek, one of the world's top tennis players and a multiple Grand Slam champion.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Stacked Dual Photos -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="photo-frame h-48 sm:h-52">
+              <img
+                src="lewandowski.png"
+                alt="Robert Lewandowski"
+              />
+            </div>
+            <div class="photo-frame h-48 sm:h-52">
+              <img
+                src="fornal.png"
+                alt="Tomasz Fornal"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SLIDE 10 (NEW SLIDE 3): POLISH TRADITIONS & HOLIDAYS
+         ======================================================================== -->
+    <section class="slide" data-title="Polish Traditions and Holidays">
+      <div class="slide-content">
+        <div class="mb-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-lavender text-xs font-bold uppercase tracking-wider mb-2">
+            Customs, Celebrations & Folklore
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">
+            Polish Traditions and Holidays
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <!-- Left Photo -->
+          <div class="lg:col-span-5">
+            <div class="relative">
+              <div class="absolute -inset-2.5 bg-pastel-pink rounded-[1.75rem] rotate-2" aria-hidden="true"></div>
+              <div class="photo-frame relative aspect-[4/3]">
+                <img
+                  src="niepodleglosc.png"
+                  alt="niepodleglosc"
+                  onerror="this.src='https://placehold.co/800x600/EDE9FE/1E293B?text=Polish+Holiday+Traditions'"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Traditions Breakdown -->
+          <div class="lg:col-span-7 flat-card p-6 sm:p-7 space-y-4">
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Polish holidays blend centuries-old folk customs, warm family hospitality, and deep historical roots.
+            </p>
+
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-pastel-yellow">
+                <h3 class="font-bold text-sm text-ink">Wigilia (Christmas Eve)</h3>
+                <p class="text-xs sm:text-sm text-ink/85 mt-0.5">
+                  Families gather when the first star appears, share the Christmas wafer (<em>opłatek</em>) with good wishes, leave an extra plate for an unexpected guest, and enjoy <strong>12 meatless dishes</strong>.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-pastel-mint">
+                <h3 class="font-bold text-sm text-ink">Tłusty Czwartek (Fat Thursday)</h3>
+                <p class="text-xs sm:text-sm text-ink/85 mt-0.5">
+                  Held on the last Thursday before Lent—poles line up at bakeries to eat sweet <em>pączki</em> doughnuts for good luck!
+                </p>
+              </div>
+
+                <div class="p-3.5 rounded-2xl bg-pastel-pink">
+                  <h3 class="font-bold text-sm text-ink">Independence Day</h3>
+                  <p class="text-xs text-ink/85 mt-0.5">
+                    Poland's Independence Day, celebrated on November 11, commemorates the restoration of Poland's independence in 1918 after 123 years of partitions.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       BOTTOM NAVIGATION BAR (PREV / SLIDE DOTS / COUNTER / NEXT)
+       ========================================================================== -->
+  <nav aria-label="Presentation Navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-2xl">
+    <div class="bg-white border-2 border-[#EFECE0] shadow-md rounded-full px-3 py-2 flex items-center justify-between gap-2">
+      <!-- Previous Slide Button -->
+      <button
+        id="prevBtn"
+        type="button"
+        class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-pastel-blue hover:bg-pastel-blueDark disabled:opacity-40 disabled:pointer-events-none text-ink font-semibold text-sm transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span class="hidden sm:inline">Previous</span>
+      </button>
+
+      <!-- Progress Dots & Numeric Counter -->
+      <div class="flex items-center gap-3 overflow-x-auto px-1">
+        <div id="slideDots" class="flex items-center gap-1.5"></div>
+        <span id="slideCounter" class="text-xs font-bold text-muted whitespace-nowrap">1 / 11</span>
+      </div>
+
+      <!-- Next Slide Button -->
+      <button
+        id="nextBtn"
+        type="button"
+        class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-pastel-pink hover:bg-pastel-pinkDark disabled:opacity-40 disabled:pointer-events-none text-ink font-semibold text-sm transition-colors cursor-pointer"
+      >
+        <span class="hidden sm:inline">Next</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       SLIDE ORGANIZER & LIVE REORDER DRAWER
+       Allows jumping to any slide, moving slides Up/Down, or duplicating/adding
+       a quick custom slide on the fly!
+       ========================================================================== -->
+  <div
+    id="organizerModal"
+    class="fixed inset-0 z-50 hidden bg-slate-900/30 backdrop-blur-[2px] flex justify-end"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="organizerTitle"
+  >
+    <div class="bg-[#FFFDF4] w-full max-w-md h-full border-l-2 border-[#EFECE0] flex flex-col p-6 shadow-xl">
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between pb-4 border-b-2 border-[#EFECE0]">
+        <div>
+          <h2 id="organizerTitle" class="font-display text-2xl font-bold text-ink">Manage Slides</h2>
+          <p class="text-xs text-muted">Click a slide to jump, or use arrows to reorder.</p>
+        </div>
+        <button
+          id="closeOrganizerBtn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-pastel-pink hover:bg-pastel-pinkDark flex items-center justify-center text-ink font-bold cursor-pointer"
+          aria-label="Close slide manager"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- List of Slides (Populated dynamically by JS) -->
+      <div id="organizerList" class="flex-1 overflow-y-auto py-4 space-y-2.5 pr-1"></div>
+
+      <!-- Quick Add New Slide Helper -->
+      <div class="pt-4 border-t-2 border-[#EFECE0] space-y-2">
+        <p class="text-xs font-semibold text-muted">
+          Tip: You can also reorder or add <code class="bg-pastel-yellow px-1.5 py-0.5 rounded">&lt;section class="slide"&gt;</code> directly in the HTML source.
+        </p>
+        <button
+          id="addCustomSlideBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-full bg-pastel-mint hover:bg-pastel-mintDark text-ink font-bold text-sm transition-colors cursor-pointer"
+        >
+          + Add Blank Custom Slide
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       CLEAN MODULAR PRESENTATION ENGINE (JAVASCRIPT)
+       - Automatically indexes all <section class="slide"> elements
+       - Supports Arrow keys, Spacebar, Touch Swipe, URL hash (#slide-2),
+         and live DOM slide reordering!
+       ========================================================================== -->
+  <script>
+    // State variables
+    let currentSlideIndex = 0;
+
+    // DOM references
+    const slidesContainer = document.getElementById('slidesContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideDots = document.getElementById('slideDots');
+    const slideCounter = document.getElementById('slideCounter');
+    const headerSlideTag = document.getElementById('headerSlideTag');
+
+    // Organizer Modal references
+    const organizerModal = document.getElementById('organizerModal');
+    const openOrganizerBtn = document.getElementById('openOrganizerBtn');
+    const closeOrganizerBtn = document.getElementById('closeOrganizerBtn');
+    const organizerList = document.getElementById('organizerList');
+    const addCustomSlideBtn = document.getElementById('addCustomSlideBtn');
+
+    /**
+     * Returns live array of all <section class="slide"> elements in current DOM order.
+     */
+    function getSlides() {
+      return Array.from(slidesContainer.querySelectorAll('section.slide'));
+    }
+
+    /**
+     * Activates a specific slide by index and updates UI controls, dots, and counter.
+     */
+    function goToSlide(index) {
+      const slides = getSlides();
+      if (slides.length === 0) return;
+
+      // Clamp index within valid range
+      currentSlideIndex = Math.max(0, Math.min(index, slides.length - 1));
+
+      // Toggle .active class on slides
+      slides.forEach((slide, idx) => {
+        if (idx === currentSlideIndex) {
+          slide.classList.add('active');
+          slide.scrollTop = 0;
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      // Update buttons
+      prevBtn.disabled = currentSlideIndex === 0;
+      nextBtn.disabled = currentSlideIndex === slides.length - 1;
+
+      // Update counter and header badge
+      const activeTitle = slides[currentSlideIndex].getAttribute('data-title') || `Slide ${currentSlideIndex + 1}`;
+      slideCounter.textContent = `${currentSlideIndex + 1} / ${slides.length}`;
+      headerSlideTag.textContent = `${currentSlideIndex + 1}. ${activeTitle}`;
+
+      renderDots();
+      if (!organizerModal.classList.contains('hidden')) {
+        renderOrganizerList();
+      }
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlideIndex + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlideIndex - 1);
+    }
+
+    /**
+     * Renders interactive navigation dots in the bottom pill bar.
+     */
+    function renderDots() {
+      const slides = getSlides();
+      slideDots.innerHTML = '';
+
+      slides.forEach((slide, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+        dot.ariaLabel = `Go to slide ${idx + 1}`;
+        dot.className = idx === currentSlideIndex
+          ? 'w-6 h-2.5 rounded-full bg-ink transition-all cursor-pointer'
+          : 'w-2.5 h-2.5 rounded-full bg-[#DDD8C4] hover:bg-slate-400 transition-all cursor-pointer';
+
+        dot.addEventListener('click', () => goToSlide(idx));
+        slideDots.appendChild(dot);
+      });
+    }
+
+    /**
+     * Moves a slide up (-1) or down (+1) in the DOM and refreshes presentation state.
+     */
+    function moveSlide(index, direction) {
+      const slides = getSlides();
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= slides.length) return;
+
+      const currentElement = slides[index];
+      const targetElement = slides[targetIndex];
+
+      if (direction === -1) {
+        slidesContainer.insertBefore(currentElement, targetElement);
+      } else {
+        slidesContainer.insertBefore(targetElement, currentElement);
+      }
+
+      // Keep focus on the moved slide if it was active, or adjust active index
+      if (currentSlideIndex === index) {
+        currentSlideIndex = targetIndex;
+      } else if (currentSlideIndex === targetIndex) {
+        currentSlideIndex = index;
+      }
+
+      goToSlide(currentSlideIndex);
+    }
+
+    /**
+     * Populates the Slide Organizer Drawer with live slide titles & Up/Down reorder buttons.
+     */
+    function renderOrganizerList() {
+      const slides = getSlides();
+      organizerList.innerHTML = '';
+
+      slides.forEach((slide, idx) => {
+        const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+        const isCurrent = idx === currentSlideIndex;
+
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-2 p-3 rounded-2xl border-2 transition-colors ${
+          isCurrent ? 'bg-pastel-yellow border-[#FCD34D]' : 'bg-white border-[#EFECE0]'
+        }`;
+
+        // Clickable title area to jump to slide
+        const titleBtn = document.createElement('button');
+        titleBtn.type = 'button';
+        titleBtn.className = 'flex-1 text-left flex items-center gap-2.5 cursor-pointer';
+        titleBtn.innerHTML = `
+          <span class="w-6 h-6 rounded-full bg-pastel-blue text-xs font-bold flex items-center justify-center shrink-0">
+            ${idx + 1}
+          </span>
+          <span class="font-semibold text-sm text-ink line-clamp-1">${title}</span>
+        `;
+        titleBtn.addEventListener('click', () => {
+          goToSlide(idx);
+          organizerModal.classList.add('hidden');
+        });
+
+        // Reorder Up/Down buttons
+        const controls = document.createElement('div');
+        controls.className = 'flex items-center gap-1 shrink-0';
+
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.textContent = '↑';
+        upBtn.title = 'Move slide earlier';
+        upBtn.disabled = idx === 0;
+        upBtn.className = 'w-7 h-7 rounded-lg bg-pastel-lavender hover:bg-pastel-lavenderDark disabled:opacity-30 font-bold text-xs cursor-pointer';
+        upBtn.addEventListener('click', () => moveSlide(idx, -1));
+
+        const downBtn = document.createElement('button');
+        downBtn.type = 'button';
+        downBtn.textContent = '↓';
+        downBtn.title = 'Move slide later';
+        downBtn.disabled = idx === slides.length - 1;
+        downBtn.className = 'w-7 h-7 rounded-lg bg-pastel-lavender hover:bg-pastel-lavenderDark disabled:opacity-30 font-bold text-xs cursor-pointer';
+        downBtn.addEventListener('click', () => moveSlide(idx, 1));
+
+        controls.appendChild(upBtn);
+        controls.appendChild(downBtn);
+
+        row.appendChild(titleBtn);
+        row.appendChild(controls);
+        organizerList.appendChild(row);
+      });
+    }
+
+    /**
+     * Adds a clean, editable template slide at the end of the presentation.
+     */
+    function addCustomSlide() {
+      const count = getSlides().length + 1;
+      const newSection = document.createElement('section');
+      newSection.className = 'slide';
+      newSection.setAttribute('data-title', `Custom Topic #${count}`);
+      newSection.innerHTML = `
+        <div class="slide-content">
+          <div class="mb-6">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-mint text-xs font-bold uppercase tracking-wider mb-2">
+              New Custom Slide
+            </span>
+            <h2 contenteditable="true" class="font-display text-3xl sm:text-4xl font-bold text-ink outline-none focus:bg-pastel-yellow/50 rounded-lg px-1">
+              Click Here to Edit Slide Title
+            </h2>
+          </div>
+          <div class="flat-card p-6 sm:p-8 space-y-3">
+            <p contenteditable="true" class="text-base sm:text-lg text-ink leading-relaxed outline-none focus:bg-pastel-yellow/40 rounded-lg p-2">
+              Click directly on this text to type your own notes about Poland, or copy any &lt;section class="slide"&gt; block in the HTML file to create permanent slides!
+            </p>
+          </div>
+        </div>
+      `;
+      slidesContainer.appendChild(newSection);
+      goToSlide(getSlides().length - 1);
+      renderOrganizerList();
+    }
+
+    // Event Listeners: Buttons
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    openOrganizerBtn.addEventListener('click', () => {
+      renderOrganizerList();
+      organizerModal.classList.remove('hidden');
+    });
+
+    closeOrganizerBtn.addEventListener('click', () => {
+      organizerModal.classList.add('hidden');
+    });
+
+    organizerModal.addEventListener('click', (e) => {
+      if (e.target === organizerModal) {
+        organizerModal.classList.add('hidden');
+      }
+    });
+
+    addCustomSlideBtn.addEventListener('click', addCustomSlide);
+
+    // Event Listeners: Keyboard Navigation (Left/Right Arrows)
+    document.addEventListener('keydown', (e) => {
+      // Avoid hijacking keys while typing in an editable custom slide
+      if (e.target.isContentEditable) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'Escape' && !organizerModal.classList.contains('hidden')) {
+        organizerModal.classList.add('hidden');
+      }
+    });
+
+    // Event Listeners: Touch Swipe Support for Mobile & Tablets
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Initialize Presentation on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      goToSlide(0);
+    });
+  </script>
+</body>
+</html>
